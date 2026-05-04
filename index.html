@@ -1,0 +1,593 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CAKM - Chatbot Akademik</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(to right,#f97316,#fb923c);
+}
+
+/* LOGIN */
+.login-page{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.login-box{
+background:white;
+padding:40px;
+border-radius:15px;
+width:320px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.login-box input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+.error{
+color:red;
+font-size:12px;
+display:none;
+}
+
+.login-logo{
+font-size:35px;
+margin-bottom:10px;
+}
+
+/* APP */
+.app{display:none;}
+
+/* HEADER */
+.header{
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+background:white;
+padding:10px 15px;
+border-radius:12px;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+.logo-icon{
+width:40px;
+height:40px;
+background:#ea580c;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+}
+
+.logo-text{
+display:flex;
+flex-direction:column;
+}
+
+.logo-text .title{
+color:#111;
+font-weight:bold;
+font-size:16px;
+}
+
+.logo-text .sub{
+color:#555;
+font-size:12px;
+}
+
+/* PROFILE */
+.user-info{
+background:rgba(255,255,255,0.2);
+padding:8px 15px;
+border-radius:10px;
+cursor:pointer;
+position:relative;
+font-size:13px;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+top:40px;
+right:0;
+background:white;
+color:black;
+padding:10px;
+border-radius:8px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown div{
+cursor:pointer;
+padding:5px;
+}
+
+.dropdown div:hover{
+background:#f3f3f3;
+}
+
+/* LAYOUT */
+.container{
+background:white;
+margin:20px;
+border-radius:15px;
+display:flex;
+height:85vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:260px;
+background:#fff7ed;
+padding:20px;
+}
+.menu div{
+padding:10px;
+margin:5px 0;
+cursor:pointer;
+border-radius:8px;
+transition:0.3s;
+}
+.menu div:hover{
+background:#fed7aa;
+transform:translateX(5px);
+}
+
+/* CONTENT */
+.content{
+flex:1;
+padding:25px;
+overflow-y:auto;
+}
+
+/* WELCOME */
+.welcome{
+background:linear-gradient(135deg,#fff7ed,#ffedd5);
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ABOUT */
+.about{
+background:#fff7ed;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+/* CHAT */
+.chatbox{
+height:45%;
+overflow-y:auto;
+background:#f9fafb;
+padding:10px;
+border-radius:10px;
+}
+
+.msg{
+display:flex;
+margin:10px 0;
+}
+
+.bot img{
+width:35px;
+margin-right:10px;
+}
+
+.user{
+justify-content:flex-end;
+}
+
+.bubble{
+padding:10px 14px;
+border-radius:12px;
+max-width:60%;
+}
+
+.bot .bubble{
+background:#e5e7eb;
+}
+
+.user .bubble{
+background:#f97316;
+color:white;
+}
+
+/* INPUT */
+.input-area{
+display:flex;
+margin-top:10px;
+background:white;
+padding:10px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+flex:1;
+border:none;
+outline:none;
+padding:10px;
+}
+
+button{
+background:#ea580c;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-page" id="loginPage">
+<div class="login-box">
+
+<div class="login-logo">🎓🤖</div>
+
+<h2>Login CAKM</h2>
+<p style="font-size:12px;color:#777;">Masukkan NIM dan Password</p>
+
+<input id="nim" placeholder="NIM">
+<input type="password" id="pass" placeholder="Password">
+
+<div class="error" id="error">NIM atau Password salah!</div>
+
+<button onclick="login()">Masuk</button>
+
+</div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app">
+
+<div class="header">
+<div class="logo">
+<div class="logo-icon">🎓</div>
+<div class="logo-text">
+<div class="title">CAKM System</div>
+<div class="sub">Chatbot Akademik Mahasiswa</div>
+</div>
+</div>
+
+<div class="user-info" onclick="toggleDropdown()">
+👤 Muhammad Kadafi Kamarna
+<div class="dropdown" id="dropdown">
+<div onclick="logout()">Logout</div>
+</div>
+</div>
+
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+<div class="menu">
+<div onclick="loadHome()">🏠 Beranda</div>
+<div onclick="showPanduan()">📘 Panduan</div>
+<div onclick="showBantuan()">❓ Bantuan</div>
+</div>
+</div>
+
+<div class="content" id="content"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function login(){
+let nim=document.getElementById("nim").value
+let pass=document.getElementById("pass").value
+
+if(nim==="230205602007" && pass==="Maba23ft"){
+document.getElementById("loginPage").style.display="none"
+document.getElementById("app").style.display="block"
+loadHome()
+}else{
+document.getElementById("error").style.display="block"
+}
+}
+
+function toggleDropdown(){
+let d=document.getElementById("dropdown")
+d.style.display = d.style.display==="block"?"none":"block"
+}
+
+function logout(){
+location.reload()
+}
+
+function loadHome(){
+document.getElementById("content").innerHTML=`
+
+<div class="welcome">
+<h2>Selamat Datang, Muhammad Kadafi 👋</h2>
+<p>Gunakan chatbot ini untuk mendapatkan informasi akademik dengan cepat dan mudah.</p>
+</div>
+
+<div class="about">
+<b>Tentang Sistem</b><br>
+Chatbot ini membantu mahasiswa dalam memperoleh informasi akademik secara otomatis tanpa harus datang ke bagian administrasi.
+</div>
+
+<h3>Chatbot Akademik</h3>
+
+<div class="chatbox" id="chatbox">
+
+<div class="msg bot">
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+<div class="bubble">
+Halo! Saya CAKM 🤖 siap membantu urusan akademik kamu
+</div>
+</div>
+
+</div>
+
+<button onclick="quick('cuti')">Syarat Cuti Kuliah</button>
+
+<div class="input-area">
+<input id="input" placeholder="Tanya sesuatu...">
+<button onclick="send()">Kirim</button>
+</div>
+`
+}
+
+function showPanduan(){
+document.getElementById("content").innerHTML=`
+<div class="card">
+<h2>Panduan Penggunaan</h2>
+<ul>
+<li>Ketik pertanyaan dengan jelas</li>
+<li>Gunakan tombol cepat</li>
+<li>Gunakan menu navigasi</li>
+<li>Chatbot aktif 24 jam</li>
+</ul>
+</div>`
+}
+
+function showBantuan(){
+document.getElementById("content").innerHTML=`
+<div class="card">
+<h2>Pusat Bantuan</h2>
+<ul>
+<li>Jika tidak merespon → refresh halaman</li>
+<li>Gunakan kata kunci seperti "KRS", "cuti"</li>
+<li>Pastikan koneksi internet stabil</li>
+</ul>
+</div>`
+}
+
+function send(){
+let input=document.getElementById("input").value
+if(input==="")return
+
+let chatbox=document.getElementById("chatbox")
+
+chatbox.innerHTML+=`<div class="msg user"><div class="bubble">${input}</div></div>`
+
+let reply="Maaf belum tersedia"
+
+if(input.includes("cuti")){
+reply=`Pertama yaitu kamu harus buat surat permohonan cuti ditujukan ke ketua jurusan, terus pada bagian bawah ada TTD MHS dan ortu/wali<br><br>
+
+Kemudian bawa ke jurusan menghadap ke pak kepala jurusan<br><br>
+
+Lalu akan dibuatkan surat pengantar cuti dari jurusan<br><br>
+
+Kemudian kamu boleh lanjut ke fakultas bagian akademik untuk memprosesnya.`
+}
+
+chatbox.innerHTML+=`<div class="msg bot">
+<div class="bubble">${reply}</div>
+</div>`
+
+document.getElementById("input").value=""
+}
+
+function quick(text){
+document.getElementById("input").value=text
+send()
+}
+
+</script>
+
+</body>
+</html>
+```
+```html
+<script>
+
+let currentUser = "Mahasiswa"
+
+/* LOGIN MULTI USER */
+function login(){
+let nim=document.getElementById("nim").value
+let pass=document.getElementById("pass").value
+
+let users={
+"230205602007":"Muhammad Kadafi Kamarna",
+"230205602003":"Fauzillah Mulki Syahayyu",
+"230205601009":"Romoardus Karelius Erico",
+"230205600003":"Niel Sappe Turi’",
+"230205601013":"Muhammad Noer Anshor Al Akbar",
+"230205600005":"Khairunnas",
+"230205602001":"Muhammad Rayhan Arsalan"
+}
+
+if(users[nim] && pass==="Maba23ft"){
+currentUser = users[nim]
+
+document.querySelector(".user-info").innerHTML=
+`👤 ${currentUser}
+<div class="dropdown" id="dropdown">
+<div onclick="logout()">Logout</div>
+</div>`
+
+document.getElementById("loginPage").style.display="none"
+document.getElementById("app").style.display="block"
+loadHome()
+}else{
+document.getElementById("error").style.display="block"
+}
+}
+
+/* HOME */
+function loadHome(){
+document.getElementById("content").innerHTML=`
+
+<div class="welcome">
+<h2>Selamat Datang, ${currentUser} 👋</h2>
+<p>Gunakan chatbot ini untuk mendapatkan informasi akademik dengan cepat dan mudah.</p>
+</div>
+
+<div class="about">
+<b>Tentang Sistem</b><br>
+Chatbot ini membantu mahasiswa dalam memperoleh informasi akademik secara otomatis tanpa harus datang ke bagian administrasi.
+</div>
+
+<h3>Chatbot Akademik</h3>
+
+<div class="chatbox" id="chatbox">
+
+<div class="msg bot">
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+<div class="bubble">
+Halo! Saya CAKM 🤖 siap membantu urusan akademik kamu
+</div>
+</div>
+
+</div>
+
+<button onclick="quick('cuti')">Syarat Cuti Kuliah</button>
+
+<div class="input-area">
+<input id="input" placeholder="Tanya sesuatu...">
+<button onclick="send()">Kirim</button>
+</div>
+`
+}
+
+/* CHAT */
+function send(){
+let input=document.getElementById("input").value.toLowerCase()
+if(input==="")return
+
+let chatbox=document.getElementById("chatbox")
+
+chatbox.innerHTML+=`<div class="msg user"><div class="bubble">${input}</div></div>`
+
+let reply="Maaf belum tersedia"
+
+/* CUTI */
+if(input.includes("cuti")){
+reply=`Pertama yaitu kamu harus buat surat permohonan cuti ditujukan ke ketua jurusan, terus pada bagian bawah ada TTD MHS dan ortu/wali<br><br>
+
+Kemudian bawa ke jurusan menghadap ke pak kepala jurusan<br><br>
+
+Lalu akan dibuatkan surat pengantar cuti dari jurusan<br><br>
+
+Kemudian kamu boleh lanjut ke fakultas bagian akademik untuk memprosesnya.`
+}
+
+/* KRS */
+else if(input.includes("krs")){
+reply=`Pengisian KRS dilakukan setiap awal semester melalui sistem akademik kampus.<br><br>
+
+Langkah-langkah pengisian KRS:<br>
+1. Login ke portal SIAKAD UNM<br>
+2. Pilih menu Kartu Rencana Studi (KRS) pada dashboard utama<br>
+3. Pilih mata kuliah yang akan diambil<br>
+4. Sesuaikan jumlah SKS yang diperbolehkan (biasanya 22-24 SKS tiap semesternya)<br>
+5. Simpan dan ajukan KRS<br>
+6. Tunggu persetujuan dosen PA untuk approval, bisa juga menghubungi Dosen PA nya Masing-masing<br><br>
+
+Pastikan dilakukan sesuai jadwal yang telah ditentukan ya.`
+}
+
+/* UKT */
+else if(input.includes("nominal ukt")){
+reply=`Pembayaran UKT dilakukan setiap semester.<br><br>
+
+<b>Golongan UKT dibagi ke dalam beberapa golongan berdasarkan penghasilan ekonomi orang tua, jumlah tanggungan, serta kondisi ekonomi keluarga:</b><br><br>
+
+Gol I: ≤1jt → Maka UKT Kamu 500rb<br>
+Gol II: 1-2.5jt → Maka UKT Kamu 1-2jt<br>
+Gol III: 2.5-4jt → Maka UKT Kamu 2.5-3.5jt<br>
+Gol IV: 4-6jt → Maka UKT Kamu 4-5jt<br>
+Gol V: >6jt → Maka UKT Kamu 5-7.5jt<br><br>
+
+Jika tidak sesuai, bisa ajukan keringanan ke pihak kampus.`
+}
+
+/* PEMBAYARAN */
+else if(input.includes("bayar")){
+reply=`Langkah pembayaran UKT:<br><br>
+
+1. Cek jumlah tagihan di portal SEMESTER<br>
+2. Lakukan Pembayaran melalui bank BNI<br>
+3. Simpan bukti pembayaran<br>
+4. Cek status pembayaran<br><br>
+
+Jika ada kendala hubungi bagian keuangan atau akademik kampus.`
+}
+
+/* JADWAL */
+else if(input.includes("jadwal")){
+reply=`Jadwal Kuliah Kamu:<br><br>
+
+Senin: MK OTOTRONIK (10.05-12.40)<br><br>
+Selasa: MK MANAJEMEN INDUSTRI (08.00-10.05)<br>
+MK Pengembangan Karir Dan Etika Profesi (14.50-17.50)<br><br>
+Rabu: MK Kecerdasan Buatan (07.30-10.05)<br>
+MK Cryptography Dan Keamanan Jaringan (13.10-15.40)<br><br>
+Kamis: MK Rangkaian Listrik Industri (10.05-12.40)<br>
+MK Internet Of Things (13.10-15.40)<br><br>
+Jumat: MK Penulisan Karya Tulis Ilmiah (07.30-10.05)`
+}
+
+chatbox.innerHTML+=`<div class="msg bot">
+<div class="bubble">${reply}</div>
+</div>`
+
+document.getElementById("input").value=""
+}
+
+function quick(text){
+document.getElementById("input").value=text
+send()
+}
+
+</script>
+```
